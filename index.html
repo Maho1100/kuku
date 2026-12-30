@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07050C">
+<title>DORA ゾンビ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235FA068'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FFF6D6'/%3E%3Cellipse cx='16' cy='16' rx='3' ry='7' fill='%232A2A3A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=24ecc5994f">
+</head>
+<body>
+<main id="dungeon">
+  <canvas id="map" aria-label="ダンジョンの ちず"></canvas>
+  <div class="hud"><button id="btn-menu" type="button">メニュー</button><div class="where"><span id="place"></span><span id="explored"></span></div><div class="wallet" aria-label="おさいふ"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 13Q6 8 11 8H29Q33 8 33 13V15H6Z" fill="#8A4B2A"/><rect x="4" y="13" width="32" height="21" rx="6" fill="#B8683C"/><circle cx="29" cy="23" r="5" fill="#FFD84D"/></svg><b id="home-coins">0</b></div></div>
+  <div id="toast" aria-live="polite"></div>
+  <p id="warp-tip" hidden>いったことの ある ところへ ワープできるよ</p>
+  <div class="controls">
+    <div class="left"><button type="button" id="btn-torch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C17 7 18 9 18 12a6 6 0 0 1-12 0c0-3 3-5 6-11z" fill="#FF8A2B"/><path d="M12 8c2 3 3 4 3 5.500a3 3 0 0 1-6 0C9 12 11 10.500 12 8z" fill="#FFE08A"/><path d="M10 18h4v5h-4z" fill="#C98A5A"/></svg>たいまつ <b id="embers">0</b></button><div class="zoom" role="group" aria-label="ちずの おおきさ"><button type="button" data-zoom="1">ちかく</button><button type="button" data-zoom="2">まわり</button><button type="button" data-zoom="3">ぜんたい</button></div></div>
+    <button type="button" id="mission" hidden></button>
+    <div class="pad4" id="pad4"><button type="button" data-dir="up" aria-label="うえ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z" fill="currentColor"/></svg></button><button type="button" data-dir="left" aria-label="ひだり"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l12-8v16z" fill="currentColor"/></svg></button><button type="button" data-dir="right" aria-label="みぎ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12L7 4v16z" fill="currentColor"/></svg></button><button type="button" data-dir="down" aria-label="した"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 7h16z" fill="currentColor"/></svg></button></div>
+  </div>
+  <div id="title" class="title cold">
+    <div id="title-dragon"></div>
+    <h1><span>DORA</span> ゾンビ</h1>
+    <p>かけざん ひっさん ダンジョン</p>
+    <button id="btn-touch" type="button">がめんを さわってね</button>
+    <button id="btn-go" class="main-btn" type="button">ダンジョンへ すすむ</button>
+    <button id="btn-review" class="review" type="button" hidden></button>
+    <button id="btn-shoot" class="review shoot-btn" type="button">くくシューティング</button>
+    <div class="title-row"><button id="btn-dex" type="button">ずかん</button><button id="btn-sound" type="button"></button><button id="btn-parent" type="button">おうちの かたへ</button></div>
+    <span id="home-level"></span>
+    <small id="copyright">© OHLO Studio</small>
+  </div>
+  <div id="attack" hidden></div>
+</main>
+
+<main id="battle" class="screen" hidden>
+  <section class="field" id="field">
+    <div class="bar"><button id="btn-quit" type="button">やめる</button><span id="progress"></span><span id="combo"></span><span class="wallet" id="wallet" aria-label="おさいふ"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 13Q6 8 11 8H29Q33 8 33 13V15H6Z" fill="#8A4B2A"/><rect x="4" y="13" width="32" height="21" rx="6" fill="#B8683C"/><circle cx="29" cy="23" r="5" fill="#FFD84D"/></svg><b id="coins">0</b></span></div>
+    <div class="enemy-info"><b id="enemy-name"></b><div class="hp" id="enemy-hp"></div></div>
+    <div class="ground"></div>
+    <div class="actor hero" id="hero"></div>
+    <div class="actor enemy" id="enemy"></div>
+    <p id="mutter" aria-live="polite" hidden></p>
+    <div id="orb"></div>
+    <div id="fx"></div>
+    <div id="banner" aria-live="polite"></div>
+  </section>
+  <section class="work">
+    <div class="calc" id="calc">
+      <button type="button" class="cell carry" data-cell="c" aria-label="くりあがりメモ"></button>
+      <span class="d" id="d-t"></span><span class="d" id="d-u"></span>
+      <span class="d op">×</span><span class="d" id="d-m"></span>
+      <i class="rule"></i>
+      <button type="button" class="cell" data-cell="h" aria-label="ひゃくのくらい"></button>
+      <button type="button" class="cell" data-cell="t" aria-label="じゅうのくらい"></button>
+      <button type="button" class="cell" data-cell="o" aria-label="いちのくらい"></button>
+    </div>
+    <div class="talk"><p id="say" aria-live="polite"></p><div id="ask" class="ask"></div><div id="hint" class="hint" hidden></div><button type="button" id="btn-way"></button></div>
+    <div class="pad" id="pad"></div>
+  </section>
+</main>
+
+<main id="shoot" class="screen" hidden>
+  <section class="field sky" id="sky">
+    <div class="bar"><button id="btn-shoot-quit" type="button">やめる</button><span id="shoot-left"></span><span id="shoot-combo"></span><b id="shoot-score"></b></div>
+    <div class="ground"></div>
+    <div id="gunner"></div>
+    <div id="foes"></div>
+    <div id="sky-fx"></div>
+    <div id="shoot-banner" aria-live="polite"></div>
+  </section>
+  <section class="work gun">
+    <div class="ask" id="shoot-ask"></div>
+    <p id="shoot-say" aria-live="polite"></p>
+    <div class="pad" id="shoot-pad"></div>
+  </section>
+</main>
+
+<main id="result" class="screen" hidden></main>
+<dialog id="dlg"><div id="dlg-body"></div></dialog>
+<script src="game.js?v=6ec220002c"></script>
+</body>
+</html>
