@@ -9,3 +9,5 @@
 © OHLO Studio　https://ohlo.info/
 
 オープンソースではありません。利用条件は [LICENSE](./LICENSE) を見てください。
+
+漢字の書き順（strokes.js）は [KanjiVG](https://kanjivg.tagaini.net/)（© Ulrich Apel、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)）のデータです。

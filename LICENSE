@@ -2,6 +2,7 @@ DORA ゾンビ 利用条件
 © 2026 OHLO Studio  https://ohlo.info/
 
 この条件は、この作品のすべて（プログラム、絵、キャラクター、台詞、音声、BGM）に適用します。
+漢字の書き順データ（strokes.js）だけは別です（5を見てください）。
 オープンソースではありません。著作権は OHLO Studio が持ちます。
 
 1. 自由にできること（連絡も名前の記載もいりません）
@@ -26,8 +27,12 @@ DORA ゾンビ 利用条件
    - 3に書いたことを、特別な理由で行いたい場合
    連絡先：https://ohlo.info/ の「お問い合わせ」
 
-5. 音について
+5. 音と、漢字の書き順について
    BGMは Suno の有料プランで作成しました。Suno の利用規約も適用されます。
+
+   漢字の書き順（strokes.js）は、KanjiVG（© Ulrich Apel、https://kanjivg.tagaini.net/）のデータを、
+   使う字だけ取り出して数を丸めたものです。このファイルだけは CC BY-SA 3.0
+   （https://creativecommons.org/licenses/by-sa/3.0/）で、上の1〜4は適用しません。
 
 6. GitHub での扱い
    GitHub の利用規約で認められている範囲（GitHub 上での閲覧とフォーク）は、さまたげません。
